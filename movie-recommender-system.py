@@ -7,7 +7,6 @@
 import numpy as np
 import pandas as pd
 import ast
-import gzip
 import nltk
 
 
@@ -58,6 +57,8 @@ movies.isnull().sum()
 
 
 movies.dropna(inplace=True)
+# keep row labels equal to row positions, so a label can index the similarity matrix
+movies.reset_index(drop=True, inplace=True)
 
 
 # In[10]:
@@ -76,12 +77,6 @@ movies.duplicated().sum()
 
 
 movies.shape
-
-
-# In[13]:
-
-
-movies = movies.head(3350)
 
 
 # In[14]:
@@ -222,7 +217,7 @@ new_df.head()
 # In[33]:
 
 
-pip install nltk
+# requires: pip install nltk
 
 
 # In[34]:
@@ -251,7 +246,7 @@ new_df.tags = new_df.tags.apply(stem)
 # In[37]:
 
 
-pip install scikit-learn
+# requires: pip install scikit-learn
 
 
 # In[38]:
@@ -314,20 +309,4 @@ import pickle
 
 pickle.dump(new_df,open('movies.pkl','wb'))
 
-
-# In[47]:
-
-
-pickle.dump(similarity,open('similarity.pkl','wb'))
-
-
-# In[48]:
-
-
-output_file_path = "similarity.pkl.gz"
-
-# Open the output gzip file in write-binary mode
-with gzip.open(output_file_path, "wb") as output_file:
-    # Dump the data to the output gzip file in pickle format
-    pickle.dump(similarity, output_file, protocol=pickle.HIGHEST_PROTOCOL)
-
+# app.py builds the similarity scores from movies.pkl itself, so no matrix is saved.

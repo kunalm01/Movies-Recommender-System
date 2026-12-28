@@ -1,28 +1,33 @@
 # Movie Recommender System
 
-This is a movie recommendation system that recommends movies based on a user's selection of a movie from a list. After a user selects a movie, the program recommends five other movies that are similar to the selected movie, along with their posters.
+A Streamlit app that recommends five movies similar to the one you pick.
 
-The movie recommendation system uses natural language processing (NLP) and machine learning algorithms to analyze movie plots and metadata, such as genre and director, to find movies that are similar to the selected movie.
+Each movie is described by its plot overview, genres, keywords, top three cast members and director. The text is stemmed, turned into word counts (5,000 most common words) and compared using cosine similarity. It is content-based: it does not use user ratings.
 
-## Link to my app
+## Live app
 https://kunalm01-movies-recommender-system-app-v27azm.streamlit.app/
 
-## How to Use
-To use the movie recommender, follow these steps:
+## Run it locally
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
 
-1. Clone this repository to your local machine.
-2. Install the necessary dependencies by running pip install -r requirements.txt in your terminal.
-3. Obtain an API key for The Movie Database (TMDb) API and set it as an environment variable named TMDB_API_KEY.
-4. Run the program by running python movie-recommender-system.py in your terminal.
-5. Select a movie from the list of available movies.
-6. The program will recommend five similar movies, along with their posters.
+## Movie posters (optional)
+Recommendations work without an API key. To also show posters, get a key from [The Movie Database (TMDB)](https://www.themoviedb.org/settings/api) and provide it either way:
+
+- environment variable: `export TMDB_API_KEY=your_key`
+- Streamlit secrets: add `TMDB_API_KEY = "your_key"` to `.streamlit/secrets.toml`, or to the app's Secrets settings on Streamlit Community Cloud. Do not commit that file.
+
+## Files
+- `app.py`: the app
+- `movies.pkl`: preprocessed titles and tags for 4,806 movies
+- `movie-recommender-system.ipynb` / `.py`: how `movies.pkl` was built. Rebuilding needs `nltk` and the two CSV files from the dataset below in this folder.
 
 ## Data
-The dataset used in this project is the TMDb 5000 Movie Dataset from Kaggle. It contains information about movies, such as title, overview, genres, keywords, cast, and crew.
+[TMDB 5000 Movie Dataset](https://www.kaggle.com/datasets/tmdb/tmdb-movie-metadata) from Kaggle.
+
+This product uses the TMDB API but is not endorsed or certified by TMDB.
 
 ## Credits
-This project was created by Kunal Madan.
-
-## Link to the dataset
-
-https://www.kaggle.com/datasets/tmdb/tmdb-movie-metadata
+Created by Kunal Madan.
