@@ -6,6 +6,8 @@
 
 ![The app after picking The Dark Knight Rises: five Batman films with their posters](docs/recommendations.jpg)
 
+Picking The Dark Knight Rises gives five other Batman films.
+
 ## How it works
 
 ```mermaid
